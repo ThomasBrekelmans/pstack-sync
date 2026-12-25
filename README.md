@@ -5,15 +5,19 @@ Cursor. This tool keeps your own, adjusted copy of the skills you like in any gi
 pstack since you last looked, and merges the changes you want into your copy.
 
 ## Install
-It needs git and Node 22.18 or later. Clone or copy this folder, and run this in it:
+It needs git and Node 22.18 or later. [An agent can do this for you](#set-it-up-with-an-agent), or do it yourself: clone
+this repository to a folder where it can stay, and run one of these in it:
 
-```sh
-npm link
-```
+| With | Command |
+| --- | --- |
+| npm | `npm link` (with nvm or fnm: again for each version of Node) |
+| pnpm | `pnpm link --global` up to version 10, `pnpm add --global .` from version 11 |
+| Bun | `bun link` |
+| No package manager | `ln -s "$PWD/pstack.ts" ~/.local/bin/pstack-sync`, or another folder on your `PATH` |
 
 `pstack-sync` then works in every repository on your computer. Without installing it, run
-`node <this folder>/pstack.ts` instead. Installing it as a npm dependency doesn't work: Node doesn't run TypeScript
-inside `node_modules`.
+`node <this folder>/pstack.ts` instead. Other ways to install it, such as from a git URL, don't work: they copy it to
+`node_modules`, where Node doesn't run TypeScript.
 
 ## Start in a repository
 ```sh
@@ -33,6 +37,23 @@ see, and then edit them as you like.
 
 Claude Code only reads `.claude/skills`. To use `.agents/skills` with it, link the one to the other:
 `mkdir -p .claude && ln -s ../.agents/skills .claude/skills`.
+
+## Set it up with an agent
+Give your agent this prompt in any new or existing repository:
+
+```text
+Clone https://github.com/ThomasBrekelmans/pstack-sync to a permanent folder I choose, run `node <that folder>/pstack.ts setup-with-agent` in this repository, and follow its instructions.
+```
+
+If `pstack-sync` is installed already, this is enough:
+
+```text
+Run `pstack-sync setup-with-agent` and follow its instructions.
+```
+
+The command only prints instructions. With them, the agent asks how to install the tool, runs `init` to fit your existing
+`.agents` or `.claude` folder, takes you through the available skills in batches, and suggests which to add and how to
+adapt them to your repository. You choose; the agent then adds and adjusts the skills.
 
 ## Check for updates
 1. `pstack-sync status` lists the skills that changed, and new ones.

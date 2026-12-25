@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -221,4 +222,13 @@ test('check uses the forbidden names of the config', () => {
 		writeFileSync(path, JSON.stringify({ ...config, forbidden }));
 		assert.deepEqual(new Pstack(root).check(), problems);
 	}
+});
+
+test('setup-with-agent prints instructions, also outside a repository', () => {
+	const script = join(import.meta.dirname, '../pstack.ts');
+	const { status, stdout } = spawnSync(process.execPath, [script, 'setup-with-agent'], { cwd: dir, encoding: 'utf8' });
+	assert.equal(status, 0);
+	assert.match(stdout, /pstack-sync init --target/);
+	assert.ok(stdout.includes(`The tool is in ${join(import.meta.dirname, '..')}.`));
+	assert.equal(existsSync(join(dir, '.agents')), false);
 });

@@ -2,12 +2,14 @@
 // Keeps the copy of the skills of pstack in a repository up to date. See README.md.
 import { parseArgs } from 'node:util';
 
+import { agentGuide } from './agent.ts';
 import { git, UserError } from './git.ts';
 import { Pstack } from './skills.ts';
 
 const USAGE = `Usage: pstack-sync <command>, in the repository with your skills
 
   init                   Start using pstack here; see README.md for --target, --repository, --branch and --folder
+  setup-with-agent       Print instructions for an agent, to install this and set up pstack here together with you
   status                 What changed upstream since we last reviewed it, and the problems of check
   diff <skill>           What changed upstream; with --mine, what we changed
   accept <skill>...      Merge the changes upstream into our version (or --all)
@@ -62,6 +64,11 @@ function main(): void {
 	const [command, ...names] = positionals;
 	if (values.help || command === undefined) {
 		console.log(USAGE);
+		return;
+	}
+	// Before anything that needs a repository: the agent can still have to make it.
+	if (command === 'setup-with-agent') {
+		console.log(agentGuide(import.meta.dirname));
 		return;
 	}
 	const root = git(process.cwd(), ['rev-parse', '--show-toplevel']).toString().trimEnd();
