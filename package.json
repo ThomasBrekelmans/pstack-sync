@@ -1,0 +1,21 @@
+{
+	"name": "pstack-sync",
+	"version": "1.0.0",
+	"description": "Keeps your own, adjusted copy of the pstack agent skills up to date",
+	"private": true,
+	"type": "module",
+	"bin": {
+		"pstack-sync": "pstack.ts"
+	},
+	"engines": {
+		"node": ">=22.18"
+	},
+	"scripts": {
+		"test": "node --test test/*.test.ts",
+		"typecheck": "tsc"
+	},
+	"devDependencies": {
+		"@types/node": "22.20.5",
+		"typescript": "7.0.2"
+	}
+}
